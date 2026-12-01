@@ -1,0 +1,30 @@
+/* Motion, story strip animation, reduced-motion overrides */
+/* motion */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.zz{animation:float 2.4s ease-in-out infinite}
+.ring{animation:shake .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes shake{0%,60%,100%{transform:rotate(0)}10%,30%,50%{transform:rotate(-8deg)}20%,40%{transform:rotate(8deg)}}
+
+
+/* Missed-call story strip (4 frames, 12s loop) */
+.story{background:var(--sheet);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--blue-d);color:var(--ink);width:100%;max-width:480px;margin:0 auto}
+.story svg{width:100%;height:auto;max-width:none;margin:0}
+.story-cap{position:relative;height:54px;background:var(--mustard-l);border-bottom:1px solid var(--ink)}
+.sc{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:0 14px;margin:0;font-weight:700;font-size:15.5px;line-height:1.2;color:var(--ink)!important}
+.sc b{flex:none;width:28px;height:28px;border-radius:4px;background:var(--ink);color:var(--sheet);display:grid;place-items:center;font-size:14px}
+.sc,.f{opacity:0;animation:frame 12s infinite}
+.s2,.f2,.d2{animation-delay:3s}.s3,.f3,.d3{animation-delay:6s}.s4,.f4,.d4{animation-delay:9s}
+@keyframes frame{0%{opacity:0}2%,23%{opacity:1}25%,100%{opacity:0}}
+.story-dots{display:flex;gap:6px;justify-content:center;padding:10px 0 12px}
+.story-dots i{width:30px;height:5px;background:#e6ddc9;animation:dot 12s infinite}
+@keyframes dot{0%,24%{background:var(--red)}25%,100%{background:#e6ddc9}}
+.tap{transform-box:fill-box;transform-origin:center;animation:tap 1s ease-out infinite}
+@keyframes tap{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drive{animation:drive 3s ease-out infinite;animation-delay:9s}
+@keyframes drive{0%{transform:translateX(-30px)}40%,100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.f4,.s4{opacity:1!important}.d4{background:var(--red)!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.note{opacity:1;transform:none}.modal-box{opacity:1}}
